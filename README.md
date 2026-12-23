@@ -1,26 +1,40 @@
-# Tone-Controlled Bluetooth Audio Amplifier 🎵
+# Tone-Controlled Bluetooth Amplifier
 
-## About the Project
-This project involves the design and implementation of a custom tone-controlled audio amplifier. Developed as part of the EEE204 Electronics Laboratory, the system takes a wireless audio input via a Bluetooth module and allows real-time manual adjustment of bass, mid, treble, and overall volume.
+An audio amplifier with Bluetooth input and manual bass, mid, treble and volume controls, driving an 8 Ω speaker.
 
-## Hardware Components
-The circuit was built and tested on both breadboards and perfboards. The main components include:
-* **Bluetooth Audio Module:** For wireless signal transmission.
-* **BC547 NPN Transistor:** Used in the pre-amplifier stage to boost the low-level audio signal.
-* **Class D Amplifier Module:** Chosen for highly efficient power amplification to drive an 8Ω speaker.
-* **Passive Components:** Various capacitors and resistors to form frequency-selective RC filters and block DC offsets.
-* **Potentiometers:** For manual Bass, Mid, Treble, and Volume adjustments.
+*EEE204 Electronics Laboratory project.*
 
-## System Architecture
-1. **Pre-Amplification:** The weak signal from the Bluetooth receiver is amplified using the BC547 transistor.
-2. **Tone Control Stage:** The signal passes through a network of RC filters configured as high-pass and low-pass filters. Potentiometers in this stage allow specific frequency band tuning.
-3. **Power Amplification:** The shaped signal is fed into a Class D amplifier before reaching the speaker.
+## How it works
 
-## Key Engineering Insights: Amplifier Class Comparison
-During the design phase, a **Class A amplifier** was initially tested. However, it exhibited:
-* High linearity but very low efficiency (20-30%).
-* Significant heat generation and insufficient output power for the 8Ω speaker.
+```mermaid
+flowchart LR
+    A[Bluetooth module] --> B[BC547 pre-amplifier]
+    B --> C[RC tone control<br/>bass, mid, treble]
+    C --> D[Class D amplifier]
+    D --> E[8 Ω speaker]
+```
 
-To resolve thermal and efficiency issues, the design was upgraded to a **Class D amplifier**. Operating as a switching amplifier, it provided:
-* Extremely high efficiency (up to 90%+).
-* Minimal heat dissipation and a much louder, clearer sound output, making it ideal for this wireless application.
+1. **Pre-amplifier:** a BC547 transistor stage raises the weak signal from the Bluetooth module.
+2. **Tone control:** RC filters split the signal by frequency, and potentiometers set the level of each band.
+3. **Power stage:** a Class D module drives the speaker.
+
+## Why Class D
+
+The first version used a Class A output stage. It ran hot and could not deliver enough power to the speaker, so it was replaced.
+
+| | Class A (first version) | Class D (final version) |
+|---|---|---|
+| Typical efficiency | 20–30 % | up to 90 % or more |
+| Heat | High | Low |
+| Result with the 8 Ω speaker | Not enough power | Louder and clearer |
+
+## Hardware
+
+- Bluetooth audio module
+- BC547 NPN transistor
+- Class D amplifier module
+- 8 Ω speaker
+- Potentiometers for bass, mid, treble and volume
+- Resistors and capacitors for the filters and DC blocking
+
+The circuit was tested on a breadboard and then built on perfboard.
